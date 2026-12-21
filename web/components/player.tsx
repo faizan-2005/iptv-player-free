@@ -87,14 +87,21 @@ export default function Player({ src }: { src: string }) {
       setPlaying(true);
       setLoading(false);
     };
+    const onPlaying = () => {
+      setPlaying(true);
+      setLoading(false);
+    };
     const onPause = () => setPlaying(false);
     const onWaiting = () => {
       if (!video.paused) setLoading(true);
     };
-    const onCanPlay = () => setLoading(false);
+    const onCanPlay = () => {
+      setLoading(false);
+      setPlaying(!video.paused);
+    };
     const onLoadStart = () => {
       setLoading(true);
-      setPlaying(false);
+      if (video.paused) setPlaying(false);
     };
     const onVol = () => {
       setMuted(video.muted);
@@ -114,6 +121,7 @@ export default function Player({ src }: { src: string }) {
     };
     video.addEventListener("loadedmetadata", onMeta);
     video.addEventListener("play", onPlay);
+    video.addEventListener("playing", onPlaying);
     video.addEventListener("pause", onPause);
     video.addEventListener("waiting", onWaiting);
     video.addEventListener("canplay", onCanPlay);
@@ -154,6 +162,7 @@ export default function Player({ src }: { src: string }) {
       hlsRef.current = null;
       video.removeEventListener("loadedmetadata", onMeta);
       video.removeEventListener("play", onPlay);
+      video.removeEventListener("playing", onPlaying);
       video.removeEventListener("pause", onPause);
       video.removeEventListener("waiting", onWaiting);
       video.removeEventListener("canplay", onCanPlay);
