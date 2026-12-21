@@ -24,7 +24,7 @@ function PlayInner() {
     <main className="min-h-screen max-w-6xl mx-auto px-4 pb-16 text-lg overflow-x-clip">
       <header className="flex items-center justify-between py-5 gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <Link href="/" className="p-3 rounded-2xl border border-slate-300 dark:border-slate-700 min-w-[52px] min-h-[52px] grid place-items-center shrink-0" aria-label="Wapas">
+          <Link href="/" className="p-3 rounded-2xl border border-slate-300 dark:border-slate-700 min-w-[52px] min-h-[52px] grid place-items-center shrink-0" aria-label="Back">
             <ArrowLeft className="w-6 h-6" />
           </Link>
           <img src="logo.png" alt="Faizan TV" className="w-14 h-14 rounded-2xl object-cover shrink-0" />
@@ -33,7 +33,7 @@ function PlayInner() {
         <button
           onClick={() => setDark((d) => !d)}
           className="p-3 rounded-2xl border border-slate-300 dark:border-slate-700 min-w-[52px] min-h-[52px] grid place-items-center shrink-0"
-          aria-label="Theme badlo"
+          aria-label="Toggle theme"
         >
           {dark ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
         </button>
@@ -47,9 +47,9 @@ function PlayInner() {
       ) : (
         <section className="border border-slate-200 dark:border-slate-800 p-8 text-center">
           <Tv className="w-12 h-12 mx-auto opacity-40" />
-          <p className="text-xl font-semibold mt-3">Koi stream nahi mila</p>
+          <p className="text-xl font-semibold mt-3">No stream found</p>
           <Link href="/" className="inline-block mt-4 px-6 py-3 rounded-2xl bg-blue-600 text-white text-lg font-semibold">
-            Home jao
+            Go home
           </Link>
         </section>
       )}

@@ -129,7 +129,7 @@ export default function Player({ src }: { src: string }) {
     video.addEventListener("volumechange", onVol);
     video.addEventListener("ratechange", onRate);
     video.addEventListener("timeupdate", onTime);
-    video.addEventListener("error", () => fail("Stream nahi chal raha. Dusra channel try karo."));
+    video.addEventListener("error", () => fail("Stream isn't playing. Try another channel."));
 
     video.playsInline = true;
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
@@ -146,7 +146,7 @@ export default function Player({ src }: { src: string }) {
       hls.on(Hls.Events.AUDIO_TRACK_SWITCHED, (_e, data) => setAudioTrack(data.id));
       hls.on(Hls.Events.ERROR, (_e, data) => {
         if (data.fatal) {
-          fail("Stream nahi chal raha. Dusra channel try karo.");
+          fail("Stream isn't playing. Try another channel.");
         }
       });
       hls.loadSource(src);
@@ -295,7 +295,7 @@ export default function Player({ src }: { src: string }) {
       )}
 
       {muted && playing && error === "" && (
-        <button onClick={toggleMute} className="absolute top-3 right-3 flex items-center gap-2 bg-black/70 px-4 py-3 text-white text-lg font-bold" aria-label="Sound on karo">
+        <button onClick={toggleMute} className="absolute top-3 right-3 flex items-center gap-2 bg-black/70 px-4 py-3 text-white text-lg font-bold" aria-label="Unmute">
           <VolumeX className="w-6 h-6" /> Sound On
         </button>
       )}
@@ -311,9 +311,9 @@ export default function Player({ src }: { src: string }) {
       {resumeAt > 0 && error === "" && (
         <div className="absolute inset-x-0 bottom-24 flex justify-center pointer-events-none px-4">
           <div className="pointer-events-auto flex items-center gap-2 bg-black/80 p-2 pl-4 max-w-full">
-            <span className="text-white text-lg font-semibold truncate">{fmt(resumeAt)} se dekho?</span>
+            <span className="text-white text-lg font-semibold truncate">Resume from {fmt(resumeAt)}?</span>
             <button onClick={doResume} className="px-5 py-3 bg-blue-600 text-white text-lg font-bold shrink-0">Resume</button>
-            <button onClick={() => setResumeAt(0)} className="p-3 text-white shrink-0" aria-label="Band karo">
+            <button onClick={() => setResumeAt(0)} className="p-3 text-white shrink-0" aria-label="Dismiss">
               <X className="w-5 h-5" />
             </button>
           </div>

@@ -6,7 +6,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "
 
 export const metadata: Metadata = {
   title: "Faizan TV",
-  description: "Faizan TV player. Apni playlist lao, kahin bhi dekho.",
+  description: "Faizan TV player. Bring your own playlist, watch anywhere.",
   icons: { icon: "logo.png", apple: "logo.png" }
 };
 

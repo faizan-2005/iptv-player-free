@@ -126,7 +126,7 @@ export default function Home() {
       setGroup("All");
       if (parsed.length > 0) openChannel(parsed[0]);
     } catch {
-      setLoadError("Playlist load nahi hui. URL check karo.");
+      setLoadError("Couldn't load the playlist. Check the URL.");
     } finally {
       setLoading(false);
       setM3u("");
@@ -156,13 +156,13 @@ export default function Home() {
           <img src="logo.png" alt="Faizan TV" className="w-14 h-14 rounded-2xl object-cover shrink-0" />
           <div className="min-w-0">
             <h1 className="text-2xl font-bold leading-tight truncate">Faizan TV</h1>
-            <p className="text-sm opacity-60 truncate">Apni playlist lao, kahin bhi dekho.</p>
+            <p className="text-sm opacity-60 truncate">Bring your own playlist, watch anywhere.</p>
           </div>
         </div>
         <button
           onClick={() => setDark((d) => !d)}
           className="p-3 rounded-2xl border border-slate-300 dark:border-slate-700 min-w-[52px] min-h-[52px] grid place-items-center shrink-0"
-          aria-label="Theme badlo"
+          aria-label="Toggle theme"
         >
           {dark ? <Sun className="w-6 h-6" /> : <Moon className="w-6 h-6" />}
         </button>
@@ -189,11 +189,11 @@ export default function Home() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Channel dhoondo"
+            placeholder="Search channels"
             className="bg-transparent outline-none w-full text-lg"
           />
           {query !== "" && (
-            <button onClick={() => setQuery("")} aria-label="Search saaf karo">
+            <button onClick={() => setQuery("")} aria-label="Clear search">
               <X className="w-6 h-6 opacity-60" />
             </button>
           )}
@@ -203,14 +203,14 @@ export default function Home() {
           <input
             value={m3u}
             onChange={(e) => setM3u(e.target.value)}
-            placeholder="Apna M3U link paste karo"
+            placeholder="Paste your M3U link"
             className="flex-1 min-w-0 bg-transparent border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-lg outline-none"
           />
-            <button onClick={addSource} className="p-3 rounded-2xl bg-blue-600 text-white min-w-[56px] min-h-[56px] grid place-items-center shrink-0" aria-label="Playlist jodo">
+            <button onClick={addSource} className="p-3 rounded-2xl bg-blue-600 text-white min-w-[56px] min-h-[56px] grid place-items-center shrink-0" aria-label="Add playlist">
             <Plus className="w-7 h-7" />
           </button>
         </div>
-        {loading && <p className="text-base mt-2 opacity-70">Load ho raha hai...</p>}
+        {loading && <p className="text-base mt-2 opacity-70">Loading...</p>}
         {loadError !== "" && <p className="text-base text-red-500 mt-2">{loadError}</p>}
 
         <div className="flex items-center gap-2 mt-4">
@@ -285,7 +285,7 @@ export default function Home() {
             );
           })}
         </div>
-        {filtered.length === 0 && <p className="text-center text-lg opacity-60 py-8">Kuch nahi mila</p>}
+        {filtered.length === 0 && <p className="text-center text-lg opacity-60 py-8">No channels found</p>}
       </section>
 
       <footer className="text-center mt-8">
